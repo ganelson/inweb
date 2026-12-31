@@ -118,7 +118,9 @@ values returned by `ftell` into this field.
 		tfp.line_position = 0;
 		tfp.skip_terminator = 'X';
 	} else {
+		FILE *handle = tfp.handle_when_open;
 		tfp = *start_at;
+		tfp.handle_when_open = handle;
 		if (fseek(tfp.handle_when_open, (long int) (tfp.line_position), SEEK_SET)) {
 			if (serious) Errors::fatal_with_file("unable to seek position in file", F);
 			Errors::with_file("unable to seek position in file", F);
